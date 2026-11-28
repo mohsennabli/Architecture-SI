@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "Atelier_Keyword",
+    "description": "18 scénarios de méthodes dérivées Spring Data JPA (keyword queries)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Part I - Simple searches",
+      "item": [
+        {
+          "name": "01 - Véhicules d'une marque",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byMarque?marque=Renault"
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Véhicules d'une catégorie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byCategorie?categorie=SUV"
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Véhicules DISPONIBLE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/disponibles"
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Agences d'une ville",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Agences/search/byVille?ville=Tunis"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Part II - Partial searches",
+      "item": [
+        {
+          "name": "05 - Marque contenant une chaîne",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byMarqueContains?fragment=Ren"
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Modèle commençant par",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byModeleStartsWith?prefix=Cl"
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Nom d'agence finissant par",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Agences/search/byNomEndsWith?suffix=Tunis"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Part III - Numeric comparisons",
+      "item": [
+        {
+          "name": "08 - Tarif > 100 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/tarifGreaterThan100"
+          },
+          "response": []
+        },
+        {
+          "name": "09 - Tarif < 50 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/tarifLessThan50"
+          },
+          "response": []
+        },
+        {
+          "name": "10 - Tarif >= 80 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/tarifGreaterThanEqual80"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Part IV - Combined criteria",
+      "item": [
+        {
+          "name": "11 - Marque AND DISPONIBLE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byMarqueAndDisponible?marque=Renault"
+          },
+          "response": []
+        },
+        {
+          "name": "12 - SUV OR BERLINE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/suvOrBerline"
+          },
+          "response": []
+        },
+        {
+          "name": "13 - Marque AND tarif < 100 DT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/byMarqueAndTarifLessThan100?marque=Renault"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Part V - Dates",
+      "item": [
+        {
+          "name": "14 - Réservations dateDebut après",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Reservations/search/dateDebutAfter?date=2026-01-01"
+          },
+          "response": []
+        },
+        {
+          "name": "15 - Réservations dateFin avant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Reservations/search/dateFinBefore?date=2026-03-01"
+          },
+          "response": []
+        },
+        {
+          "name": "16 - Maintenances dateFin entre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Maintenances/search/dateFinBetween?debut=2026-01-01&fin=2026-03-31"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Part VI - Sorting",
+      "item": [
+        {
+          "name": "17 - Disponibles triées par tarif croissant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/disponiblesByTarifAsc"
+          },
+          "response": []
+        },
+        {
+          "name": "18 - Tous les véhicules triés par tarif décroissant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/search/allByTarifDesc"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
