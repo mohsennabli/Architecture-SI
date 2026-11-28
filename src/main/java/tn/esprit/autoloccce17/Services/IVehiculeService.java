@@ -28,4 +28,6 @@ public interface IVehiculeService {
     List<VehiculeDTO> findByMarqueIgnoreCaseAndTarifJournalierLessThan(String marque, BigDecimal seuil);
     List<VehiculeDTO> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
     List<VehiculeDTO> findAllByOrderByTarifJournalierDesc();
+
+    List<VehiculeDTO> getVehiculesByAgence(Long idAgence);
 }

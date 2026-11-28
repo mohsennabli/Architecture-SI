@@ -115,4 +115,10 @@ public class VehiculeController {
     public List<VehiculeDTO> findAllByOrderByTarifJournalierDesc() {
         return vehiculeService.findAllByOrderByTarifJournalierDesc();
     }
+
+    // Exigence 1 : véhicules appartenant à une agence donnée
+    @GetMapping("/byAgence/{idAgence}")
+    public List<VehiculeDTO> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

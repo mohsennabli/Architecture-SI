@@ -101,4 +101,9 @@ public class VehiculeService implements IVehiculeService {
     public List<VehiculeDTO> findAllByOrderByTarifJournalierDesc() {
         return vehiculeMapper.toDTOs(vehiculeRepository.findAllByOrderByTarifJournalierDesc());
     }
+
+    @Override
+    public List<VehiculeDTO> getVehiculesByAgence(Long idAgence) {
+        return vehiculeMapper.toDTOs(vehiculeRepository.getVehiculesByAgence(idAgence));
+    }
 }

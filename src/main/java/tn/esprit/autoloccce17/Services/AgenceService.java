@@ -3,10 +3,12 @@ package tn.esprit.autoloccce17.Services;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloccce17.DTO.AgenceDTO;
+import tn.esprit.autoloccce17.DTO.AgenceVehiculeCountDTO;
 import tn.esprit.autoloccce17.Entities.Agence;
 import tn.esprit.autoloccce17.Mappers.AgenceMapper;
 import tn.esprit.autoloccce17.Repositories.AgenceRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -68,5 +70,18 @@ public class AgenceService implements IAgenceService {
     @Override
     public List<AgenceDTO> findByNomEndingWithIgnoreCase(String suffix) {
         return agenceMapper.toDTOs(agenceRepository.findByNomEndingWithIgnoreCase(suffix));
+    }
+
+    @Override
+    public List<AgenceVehiculeCountDTO> countVehiculesByAgence() {
+        // Conversion des Object[] renvoyés par la requête JPQL en DTO lisibles
+        List<AgenceVehiculeCountDTO> resultats = new ArrayList<>();
+        for (Object[] ligne : agenceRepository.countVehiculesByAgence()) {
+            resultats.add(new AgenceVehiculeCountDTO(
+                    (Long) ligne[0],
+                    (String) ligne[1],
+                    ((Number) ligne[2]).longValue()));
+        }
+        return resultats;
     }
 }
