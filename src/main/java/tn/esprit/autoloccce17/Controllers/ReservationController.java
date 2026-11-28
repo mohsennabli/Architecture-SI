@@ -2,6 +2,8 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.ReservationDetailDTO;
+import tn.esprit.autoloccce17.DTO.ReservationDTO;
 import tn.esprit.autoloccce17.Entities.Reservation;
 import tn.esprit.autoloccce17.Services.IReservationService;
 
@@ -15,12 +17,12 @@ public class ReservationController {
     private IReservationService reservationService;
 
     @PostMapping("/createReservation")
-    public Reservation createReservation(@RequestBody Reservation reservation) {
+    public ReservationDTO createReservation(@RequestBody Reservation reservation) {
         return reservationService.CreateReservation(reservation);
     }
 
     @PutMapping("/updateReservation")
-    public Reservation updateReservation(@RequestBody Reservation reservation) {
+    public ReservationDTO updateReservation(@RequestBody Reservation reservation) {
         return reservationService.UpdateReservation(reservation);
     }
 
@@ -30,7 +32,13 @@ public class ReservationController {
     }
 
     @GetMapping("/allReservations")
-    public List<Reservation> findAllReservations() {
+    public List<ReservationDTO> findAllReservations() {
         return reservationService.findAllReservations();
+    }
+
+    // Nouvel endpoint : projection JPQL construisant le DTO directement en requête
+    @GetMapping("/detailReservations")
+    public List<ReservationDetailDTO> findReservationDetails() {
+        return reservationService.findReservationDetails();
     }
 }

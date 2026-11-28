@@ -2,14 +2,21 @@ package tn.esprit.autoloccce17.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloccce17.DTO.ReservationDetailDTO;
+import tn.esprit.autoloccce17.DTO.ReservationDTO;
 import tn.esprit.autoloccce17.Entities.Reservation;
+import tn.esprit.autoloccce17.Mappers.ReservationMapper;
+import tn.esprit.autoloccce17.Repositories.ReservationRepository;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
 public class ReservationService implements IReservationService {
+    private ReservationRepository reservationRepository;
+    private ReservationMapper reservationMapper;
+
     @Override
-    public Reservation CreateReservation(Reservation reservation) {
+    public ReservationDTO CreateReservation(Reservation reservation) {
         return null;
     }
 
@@ -19,12 +26,18 @@ public class ReservationService implements IReservationService {
     }
 
     @Override
-    public Reservation UpdateReservation(Reservation reservation) {
+    public ReservationDTO UpdateReservation(Reservation reservation) {
         return null;
     }
 
     @Override
-    public List<Reservation> findAllReservations() {
-        return List.of();
+    public List<ReservationDTO> findAllReservations() {
+        return reservationMapper.toDTOs(List.of());
+    }
+
+    // Projection JPQL construisant directement les DTO à partir de la jointure
+    @Override
+    public List<ReservationDetailDTO> findReservationDetails() {
+        return reservationRepository.findReservationDetails();
     }
 }

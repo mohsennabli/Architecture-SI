@@ -2,15 +2,18 @@ package tn.esprit.autoloccce17.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloccce17.DTO.ContratDTO;
 import tn.esprit.autoloccce17.Entities.Contrat;
+import tn.esprit.autoloccce17.Mappers.ContratMapper;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
 public class ContratService implements IContratService {
+    private ContratMapper contratMapper;
 
     @Override
-    public Contrat addContrat(Contrat contrat) {
+    public ContratDTO addContrat(Contrat contrat) {
         return null;
     }
 
@@ -20,12 +23,12 @@ public class ContratService implements IContratService {
     }
 
     @Override
-    public Contrat updateContrat(Contrat contrat) {
+    public ContratDTO updateContrat(Contrat contrat) {
         return null;
     }
 
     @Override
-    public List<Contrat> findAllContrats() {
-        return List.of();
+    public List<ContratDTO> findAllContrats() {
+        return contratMapper.toDTOs(List.of());
     }
 }

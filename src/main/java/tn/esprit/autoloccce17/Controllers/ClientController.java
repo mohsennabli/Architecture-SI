@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.ClientDTO;
 import tn.esprit.autoloccce17.Entities.Client;
 import tn.esprit.autoloccce17.Services.IClientService;
 
@@ -15,12 +16,12 @@ public class ClientController {
     private IClientService clientService;
 
     @PostMapping("/addClient")
-    public Client addClient(@RequestBody Client client) {
+    public ClientDTO addClient(@RequestBody Client client) {
         return clientService.addClient(client);
     }
 
     @PutMapping("/updateClient")
-    public Client updateClient(@RequestBody Client client) {
+    public ClientDTO updateClient(@RequestBody Client client) {
         return clientService.UpdateClient(client);
     }
 
@@ -30,7 +31,7 @@ public class ClientController {
     }
 
     @GetMapping("/allClients")
-    public List<Client> findAllClients() {
+    public List<ClientDTO> findAllClients() {
         return clientService.FindAllClients();
     }
 }

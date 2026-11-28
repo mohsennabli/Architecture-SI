@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.VehiculeDTO;
 import tn.esprit.autoloccce17.Entities.Vehicule;
 import tn.esprit.autoloccce17.Services.IVehiculeService;
 
@@ -15,12 +16,12 @@ public class VehiculeController {
     private IVehiculeService vehiculeService;
 
     @PostMapping("/addVehicule")
-    public Vehicule addVehicule(@RequestBody Vehicule vehicule) {
+    public VehiculeDTO addVehicule(@RequestBody Vehicule vehicule) {
         return vehiculeService.addVehicule(vehicule);
     }
 
     @PutMapping("/updateVehicule")
-    public Vehicule updateVehicule(@RequestBody Vehicule vehicule) {
+    public VehiculeDTO updateVehicule(@RequestBody Vehicule vehicule) {
         return vehiculeService.updateVehicule(vehicule);
     }
 
@@ -30,7 +31,7 @@ public class VehiculeController {
     }
 
     @GetMapping("/allVehicules")
-    public List<Vehicule> findAllVehicules() {
+    public List<VehiculeDTO> findAllVehicules() {
         return vehiculeService.findAllVehicules();
     }
 }

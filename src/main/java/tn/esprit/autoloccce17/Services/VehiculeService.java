@@ -2,14 +2,18 @@ package tn.esprit.autoloccce17.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloccce17.DTO.VehiculeDTO;
 import tn.esprit.autoloccce17.Entities.Vehicule;
+import tn.esprit.autoloccce17.Mappers.VehiculeMapper;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
 public class VehiculeService implements IVehiculeService {
+    private VehiculeMapper vehiculeMapper;
+
     @Override
-    public Vehicule addVehicule(Vehicule vehicule) {
+    public VehiculeDTO addVehicule(Vehicule vehicule) {
         return null;
     }
 
@@ -19,12 +23,12 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
-    public Vehicule updateVehicule(Vehicule vehicule) {
+    public VehiculeDTO updateVehicule(Vehicule vehicule) {
         return null;
     }
 
     @Override
-    public List<Vehicule> findAllVehicules() {
-        return List.of();
+    public List<VehiculeDTO> findAllVehicules() {
+        return vehiculeMapper.toDTOs(List.of());
     }
 }

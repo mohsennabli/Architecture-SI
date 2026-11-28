@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.PaiementDTO;
 import tn.esprit.autoloccce17.Entities.Equipement;
 import tn.esprit.autoloccce17.Entities.Paiement;
 import tn.esprit.autoloccce17.Services.IPaiementService;
@@ -16,12 +17,12 @@ public class PaiementController {
     private IPaiementService paiementService;
 
     @PostMapping("/createPaiement")
-    public Paiement createPaiement(@RequestBody Equipement equipement) {
+    public PaiementDTO createPaiement(@RequestBody Equipement equipement) {
         return paiementService.createPaiement(equipement);
     }
 
     @PutMapping("/updatePaiement")
-    public Paiement updatePaiement(@RequestBody Equipement equipement) {
+    public PaiementDTO updatePaiement(@RequestBody Equipement equipement) {
         return paiementService.UpdatePaiement(equipement);
     }
 
@@ -31,7 +32,7 @@ public class PaiementController {
     }
 
     @GetMapping("/allPaiements")
-    public List<Paiement> findAllPaiements() {
+    public List<PaiementDTO> findAllPaiements() {
         return paiementService.findAllPaiements();
     }
 }

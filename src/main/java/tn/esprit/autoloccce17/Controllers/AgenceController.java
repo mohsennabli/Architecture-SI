@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.AgenceDTO;
 import tn.esprit.autoloccce17.Entities.Agence;
 import tn.esprit.autoloccce17.Services.IAgenceService;
 
@@ -14,14 +15,14 @@ public class AgenceController {
 
     private IAgenceService agenceSerive;
     @PostMapping("/ajouterAgence")
-    public Agence ajouterAgence(@RequestBody Agence agence)
+    public AgenceDTO ajouterAgence(@RequestBody Agence agence)
 
     {
         return agenceSerive.ajouterAgence(agence);
     }
 
     @PutMapping("/modifierAgence")
-    public Agence modifierAgence(@RequestBody Agence agence)
+    public AgenceDTO modifierAgence(@RequestBody Agence agence)
 
     {
         return agenceSerive.modifierAgence(agence);
@@ -36,7 +37,7 @@ public class AgenceController {
 
 
     @GetMapping("/getAgence/{id}")
-    public Agence AfficherAgenceByID(@PathVariable Long id)
+    public AgenceDTO AfficherAgenceByID(@PathVariable Long id)
     {
         return agenceSerive.AfficherAgenceByID(id);
     }
@@ -44,7 +45,7 @@ public class AgenceController {
 
 
     @GetMapping("/allAgences")
-    public List<Agence> afficherAgences()
+    public List<AgenceDTO> afficherAgences()
     {
         return agenceSerive.afficherAgences();
     }

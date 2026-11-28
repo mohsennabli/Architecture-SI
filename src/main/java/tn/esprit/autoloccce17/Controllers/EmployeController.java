@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.EmployeDTO;
 import tn.esprit.autoloccce17.Entities.Employe;
 import tn.esprit.autoloccce17.Services.IEmployeeService;
 
@@ -15,12 +16,12 @@ public class EmployeController {
     private IEmployeeService employeeService;
 
     @PostMapping("/addEmployee")
-    public Employe addEmployee(@RequestBody Employe employe) {
+    public EmployeDTO addEmployee(@RequestBody Employe employe) {
         return employeeService.addEmployee(employe);
     }
 
     @PutMapping("/updateEmployee")
-    public Employe updateEmployee(@RequestBody Employe employe) {
+    public EmployeDTO updateEmployee(@RequestBody Employe employe) {
         return employeeService.updateEmployee(employe);
     }
 
@@ -30,7 +31,7 @@ public class EmployeController {
     }
 
     @GetMapping("/allEmployees")
-    public List<Employe> findAllEmployees() {
+    public List<EmployeDTO> findAllEmployees() {
         return employeeService.findAllEmployees();
     }
 }

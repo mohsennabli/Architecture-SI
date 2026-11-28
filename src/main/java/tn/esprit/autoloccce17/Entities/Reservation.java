@@ -1,10 +1,12 @@
 package tn.esprit.autoloccce17.Entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import tn.esprit.autoloccce17.Entities.Enumeration.StatutReservation;
 
 import java.time.LocalDate;
 @Entity
+@Getter
 public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
