@@ -22,5 +22,8 @@ public interface IAgenceService {
     List<AgenceDTO> FindAll();
     AgenceDTO UpdateAgence(Agence agence);
 
+    List<AgenceDTO> findByVilleIgnoreCase(String ville);
+    List<AgenceDTO> findByNomEndingWithIgnoreCase(String suffix);
+
 
 }

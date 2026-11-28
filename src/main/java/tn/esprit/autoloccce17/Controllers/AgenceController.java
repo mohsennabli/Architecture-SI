@@ -50,4 +50,16 @@ public class AgenceController {
         return agenceSerive.afficherAgences();
     }
 
+    // Scénario 4 : By + IgnoreCase
+    @GetMapping("/search/byVille")
+    public List<AgenceDTO> findByVilleIgnoreCase(@RequestParam String ville) {
+        return agenceSerive.findByVilleIgnoreCase(ville);
+    }
+
+    // Scénario 7 : EndingWith + IgnoreCase
+    @GetMapping("/search/byNomEndsWith")
+    public List<AgenceDTO> findByNomEndingWithIgnoreCase(@RequestParam String suffix) {
+        return agenceSerive.findByNomEndingWithIgnoreCase(suffix);
+    }
+
 }

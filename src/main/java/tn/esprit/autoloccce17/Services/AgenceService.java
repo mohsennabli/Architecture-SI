@@ -59,4 +59,14 @@ public class AgenceService implements IAgenceService {
     public AgenceDTO UpdateAgence(Agence agence) {
         return null;
     }
+
+    @Override
+    public List<AgenceDTO> findByVilleIgnoreCase(String ville) {
+        return agenceMapper.toDTOs(agenceRepository.findByVilleIgnoreCase(ville));
+    }
+
+    @Override
+    public List<AgenceDTO> findByNomEndingWithIgnoreCase(String suffix) {
+        return agenceMapper.toDTOs(agenceRepository.findByNomEndingWithIgnoreCase(suffix));
+    }
 }

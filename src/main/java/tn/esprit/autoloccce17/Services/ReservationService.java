@@ -8,6 +8,7 @@ import tn.esprit.autoloccce17.Entities.Reservation;
 import tn.esprit.autoloccce17.Mappers.ReservationMapper;
 import tn.esprit.autoloccce17.Repositories.ReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 @Service
 @AllArgsConstructor
@@ -39,5 +40,15 @@ public class ReservationService implements IReservationService {
     @Override
     public List<ReservationDetailDTO> findReservationDetails() {
         return reservationRepository.findReservationDetails();
+    }
+
+    @Override
+    public List<ReservationDTO> findByDateDebutAfter(LocalDate date) {
+        return reservationMapper.toDTOs(reservationRepository.findByDateDebutAfter(date));
+    }
+
+    @Override
+    public List<ReservationDTO> findByDateFinBefore(LocalDate date) {
+        return reservationMapper.toDTOs(reservationRepository.findByDateFinBefore(date));
     }
 }
