@@ -9,7 +9,6 @@ import tn.esprit.autoloccce17.Entities.Enumeration.CategorieVehicule;
 import tn.esprit.autoloccce17.Entities.Enumeration.StatutVehicule;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,18 +36,4 @@ public class Vehicule {
 
     @OneToMany(mappedBy = "vehicule")
     private List<Reservation> reservations = new ArrayList<>();
-
-    public static class Contrat {
-
-
-        Long idContrat;
-        LocalDate dateSignature;
-        BigDecimal montantTotal;
-        Boolean valide;
-
-
-        @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
-        private List<Paiement> paiements = new ArrayList<>();
-
-    }
 }
