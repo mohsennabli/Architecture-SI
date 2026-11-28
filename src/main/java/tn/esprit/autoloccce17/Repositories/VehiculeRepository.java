@@ -1,6 +1,8 @@
 package tn.esprit.autoloccce17.Repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloccce17.Entities.Enumeration.CategorieVehicule;
 import tn.esprit.autoloccce17.Entities.Enumeration.StatutVehicule;
@@ -49,5 +51,9 @@ public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
 
     // Scénario 18 : OrderBy + Desc
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
+
+    // Exigence 1 : véhicules appartenant à une agence donnée (JPQL, paramètre nommé)
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 
 }

@@ -1,6 +1,7 @@
 package tn.esprit.autoloccce17.Repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloccce17.Entities.Agence;
 
@@ -13,4 +14,9 @@ public interface AgenceRepository extends JpaRepository <Agence, Long> {
 
     // Scénario 7 : EndingWith + IgnoreCase
     List<Agence> findByNomEndingWithIgnoreCase(String suffix);
+
+    // Exigence 3 : nombre de véhicules par agence, y compris celles sans véhicule
+    @Query("SELECT a.idAgence, a.nom, COUNT(v) FROM Agence a LEFT JOIN a.vehicules v "
+            + "GROUP BY a.idAgence, a.nom ORDER BY a.idAgence")
+    List<Object[]> countVehiculesByAgence();
 }

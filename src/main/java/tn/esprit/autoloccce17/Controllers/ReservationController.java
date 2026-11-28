@@ -57,4 +57,10 @@ public class ReservationController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return reservationService.findByDateFinBefore(date);
     }
+
+    // Exigence 2 : réservations effectuées par un client donné
+    @GetMapping("/byClient/{idClient}")
+    public List<ReservationDTO> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

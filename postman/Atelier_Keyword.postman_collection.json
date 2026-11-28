@@ -202,6 +202,47 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Part VII - JPQL relations and counts",
+      "item": [
+        {
+          "name": "R1 - Véhicules de l'agence 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Vehicules/byAgence/101"
+          },
+          "response": []
+        },
+        {
+          "name": "R2 - Réservations du client 101",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Reservations/byClient/101"
+          },
+          "response": []
+        },
+        {
+          "name": "R3 - Nombre de véhicules par agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Agences/countVehicules"
+          },
+          "response": []
+        },
+        {
+          "name": "R4 - Nombre de réservations par client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/Clients/countReservations"
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }

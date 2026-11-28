@@ -3,6 +3,7 @@ package tn.esprit.autoloccce17.Controllers;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloccce17.DTO.AgenceDTO;
+import tn.esprit.autoloccce17.DTO.AgenceVehiculeCountDTO;
 import tn.esprit.autoloccce17.Entities.Agence;
 import tn.esprit.autoloccce17.Services.IAgenceService;
 
@@ -60,6 +61,12 @@ public class AgenceController {
     @GetMapping("/search/byNomEndsWith")
     public List<AgenceDTO> findByNomEndingWithIgnoreCase(@RequestParam String suffix) {
         return agenceSerive.findByNomEndingWithIgnoreCase(suffix);
+    }
+
+    // Exigence 3 : nombre de véhicules par agence
+    @GetMapping("/countVehicules")
+    public List<AgenceVehiculeCountDTO> countVehiculesByAgence() {
+        return agenceSerive.countVehiculesByAgence();
     }
 
 }

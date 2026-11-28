@@ -51,4 +51,9 @@ public class ReservationService implements IReservationService {
     public List<ReservationDTO> findByDateFinBefore(LocalDate date) {
         return reservationMapper.toDTOs(reservationRepository.findByDateFinBefore(date));
     }
+
+    @Override
+    public List<ReservationDTO> getReservationsByClient(Long idClient) {
+        return reservationMapper.toDTOs(reservationRepository.getReservationsByClient(idClient));
+    }
 }

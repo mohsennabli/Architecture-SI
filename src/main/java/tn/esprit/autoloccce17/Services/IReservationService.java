@@ -17,4 +17,5 @@ public interface IReservationService {
     List<ReservationDetailDTO> findReservationDetails();
     List<ReservationDTO> findByDateDebutAfter(LocalDate date);
     List<ReservationDTO> findByDateFinBefore(LocalDate date);
+    List<ReservationDTO> getReservationsByClient(Long idClient);
 }

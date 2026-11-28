@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import tn.esprit.autoloccce17.DTO.ReservationDetailDTO;
 import tn.esprit.autoloccce17.Entities.Reservation;
@@ -21,4 +22,8 @@ public interface ReservationRepository extends JpaRepository<Reservation,Long> {
 
     // Scénario 15 : Before
     List<Reservation> findByDateFinBefore(LocalDate date);
+
+    // Exigence 2 : réservations effectuées par un client donné (JPQL, paramètre nommé)
+    @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
+    List<Reservation> getReservationsByClient(@Param("idClient") Long idClient);
 }
