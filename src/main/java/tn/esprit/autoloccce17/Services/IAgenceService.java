@@ -1,25 +1,29 @@
 package tn.esprit.autoloccce17.Services;
 
+import tn.esprit.autoloccce17.DTO.AgenceDTO;
 import tn.esprit.autoloccce17.Entities.Agence;
 
 import java.util.List;
 
 public interface IAgenceService {
 
-    Agence ajouterAgence(Agence agence);
+    AgenceDTO ajouterAgence(Agence agence);
 
     void supprimerAgence(Long id);
 
-    List<Agence> afficherAgences();
+    List<AgenceDTO> afficherAgences();
 
-    Agence modifierAgence(Agence agence);
+    AgenceDTO modifierAgence(Agence agence);
 
-    Agence AfficherAgenceByID(Long id);
+    AgenceDTO AfficherAgenceByID(Long id);
 
-    Agence addAgence(Agence agence);
+    AgenceDTO addAgence(Agence agence);
     void deleteAgenceById(Long id);
-    List<Agence> FindAll();
-    Agence UpdateAgence(Agence agence);
+    List<AgenceDTO> FindAll();
+    AgenceDTO UpdateAgence(Agence agence);
+
+    List<AgenceDTO> findByVilleIgnoreCase(String ville);
+    List<AgenceDTO> findByNomEndingWithIgnoreCase(String suffix);
 
 
 }

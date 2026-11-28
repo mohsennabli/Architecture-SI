@@ -1,14 +1,16 @@
 package tn.esprit.autoloccce17.Services;
 
+import tn.esprit.autoloccce17.DTO.MaintenanceDTO;
 import tn.esprit.autoloccce17.Entities.Equipement;
-import tn.esprit.autoloccce17.Entities.Maintenance;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IMaintenanceService {
 
-    Maintenance createMaintenance(Equipement equipement);
+    MaintenanceDTO createMaintenance(Equipement equipement);
     void deleteMaintenance(Equipement equipement);
-    Maintenance updateMaintenance(Equipement equipement);
-    List<Maintenance> findAllMaintenances();
+    MaintenanceDTO updateMaintenance(Equipement equipement);
+    List<MaintenanceDTO> findAllMaintenances();
+    List<MaintenanceDTO> findByDateFinBetween(LocalDate debut, LocalDate fin);
 }

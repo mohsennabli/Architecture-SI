@@ -2,7 +2,9 @@ package tn.esprit.autoloccce17.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloccce17.DTO.AgenceDTO;
 import tn.esprit.autoloccce17.Entities.Agence;
+import tn.esprit.autoloccce17.Mappers.AgenceMapper;
 import tn.esprit.autoloccce17.Repositories.AgenceRepository;
 
 import java.util.List;
@@ -10,10 +12,12 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 public class AgenceService implements IAgenceService {
-    private AgenceRepository agenceRepository ;
+    private AgenceRepository agenceRepository;
+    private AgenceMapper agenceMapper;
+
     @Override
-    public Agence ajouterAgence(Agence agence) {
-        return agenceRepository.save(agence);
+    public AgenceDTO ajouterAgence(Agence agence) {
+        return agenceMapper.toDTO(agenceRepository.save(agence));
     }
 
     @Override
@@ -22,22 +26,22 @@ public class AgenceService implements IAgenceService {
     }
 
     @Override
-    public List<Agence> afficherAgences() {
-        return agenceRepository.findAll();
+    public List<AgenceDTO> afficherAgences() {
+        return agenceMapper.toDTOs(agenceRepository.findAll());
     }
 
     @Override
-    public Agence modifierAgence(Agence agence) {
-        return agenceRepository.save(agence);
+    public AgenceDTO modifierAgence(Agence agence) {
+        return agenceMapper.toDTO(agenceRepository.save(agence));
     }
 
     @Override
-    public Agence AfficherAgenceByID(Long id) {
-        return  agenceRepository.findById(id).orElse(null);
+    public AgenceDTO AfficherAgenceByID(Long id) {
+        return agenceMapper.toDTO(agenceRepository.findById(id).orElse(null));
     }
 
     @Override
-    public Agence addAgence(Agence agence) {
+    public AgenceDTO addAgence(Agence agence) {
         return null;
     }
 
@@ -47,12 +51,22 @@ public class AgenceService implements IAgenceService {
     }
 
     @Override
-    public List<Agence> FindAll() {
+    public List<AgenceDTO> FindAll() {
         return List.of();
     }
 
     @Override
-    public Agence UpdateAgence(Agence agence) {
+    public AgenceDTO UpdateAgence(Agence agence) {
         return null;
+    }
+
+    @Override
+    public List<AgenceDTO> findByVilleIgnoreCase(String ville) {
+        return agenceMapper.toDTOs(agenceRepository.findByVilleIgnoreCase(ville));
+    }
+
+    @Override
+    public List<AgenceDTO> findByNomEndingWithIgnoreCase(String suffix) {
+        return agenceMapper.toDTOs(agenceRepository.findByNomEndingWithIgnoreCase(suffix));
     }
 }

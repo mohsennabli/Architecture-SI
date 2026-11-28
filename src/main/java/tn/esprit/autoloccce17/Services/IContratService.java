@@ -1,5 +1,6 @@
 package tn.esprit.autoloccce17.Services;
 
+import tn.esprit.autoloccce17.DTO.ContratDTO;
 import tn.esprit.autoloccce17.Entities.Contrat;
 
 import java.util.List;
@@ -7,9 +8,9 @@ import java.util.List;
 public interface IContratService {
 
 
-    Contrat addContrat(Contrat contrat);
+    ContratDTO addContrat(Contrat contrat);
     void deleteContrat(Contrat contrat);
-    Contrat updateContrat(Contrat contrat);
-    List<Contrat> findAllContrats();
+    ContratDTO updateContrat(Contrat contrat);
+    List<ContratDTO> findAllContrats();
 
 }

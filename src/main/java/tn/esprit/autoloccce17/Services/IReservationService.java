@@ -1,14 +1,20 @@
 package tn.esprit.autoloccce17.Services;
 
+import tn.esprit.autoloccce17.DTO.ReservationDetailDTO;
+import tn.esprit.autoloccce17.DTO.ReservationDTO;
 import tn.esprit.autoloccce17.Entities.Reservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
 
 
-    Reservation CreateReservation(Reservation reservation);
+    ReservationDTO CreateReservation(Reservation reservation);
     void DeleteReservation(Reservation reservation);
-    Reservation UpdateReservation(Reservation reservation);
-    List<Reservation> findAllReservations();
+    ReservationDTO UpdateReservation(Reservation reservation);
+    List<ReservationDTO> findAllReservations();
+    List<ReservationDetailDTO> findReservationDetails();
+    List<ReservationDTO> findByDateDebutAfter(LocalDate date);
+    List<ReservationDTO> findByDateFinBefore(LocalDate date);
 }

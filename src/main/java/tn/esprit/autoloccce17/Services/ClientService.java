@@ -2,15 +2,18 @@ package tn.esprit.autoloccce17.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloccce17.DTO.ClientDTO;
 import tn.esprit.autoloccce17.Entities.Client;
+import tn.esprit.autoloccce17.Mappers.ClientMapper;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
 public class ClientService implements IClientService {
+    private ClientMapper clientMapper;
 
     @Override
-    public Client addClient(Client client) {
+    public ClientDTO addClient(Client client) {
         return null;
     }
 
@@ -20,12 +23,12 @@ public class ClientService implements IClientService {
     }
 
     @Override
-    public List<Client> FindAllClients() {
-        return List.of();
+    public List<ClientDTO> FindAllClients() {
+        return clientMapper.toDTOs(List.of());
     }
 
     @Override
-    public Client UpdateClient(Client client) {
+    public ClientDTO UpdateClient(Client client) {
         return null;
     }
 }

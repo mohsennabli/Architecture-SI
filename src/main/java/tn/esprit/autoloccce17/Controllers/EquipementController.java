@@ -2,6 +2,7 @@ package tn.esprit.autoloccce17.Controllers;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloccce17.DTO.EquipementDTO;
 import tn.esprit.autoloccce17.Entities.Equipement;
 import tn.esprit.autoloccce17.Services.IEquipementService;
 
@@ -15,12 +16,12 @@ public class EquipementController {
     private IEquipementService equipementService;
 
     @PostMapping("/addEquipement")
-    public Equipement addEquipement(@RequestBody Equipement equipement) {
+    public EquipementDTO addEquipement(@RequestBody Equipement equipement) {
         return equipementService.addEquipement(equipement);
     }
 
     @PutMapping("/updateEquipement")
-    public Equipement updateEquipement(@RequestBody Equipement equipement) {
+    public EquipementDTO updateEquipement(@RequestBody Equipement equipement) {
         return equipementService.updateEquipement(equipement);
     }
 
@@ -30,7 +31,7 @@ public class EquipementController {
     }
 
     @GetMapping("/allEquipements")
-    public List<Equipement> findAllEquipements() {
+    public List<EquipementDTO> findAllEquipements() {
         return equipementService.findAllEquipements();
     }
 }
