@@ -5,11 +5,13 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloccce17.DTO.VehiculeDTO;
 import tn.esprit.autoloccce17.Entities.Vehicule;
 import tn.esprit.autoloccce17.Mappers.VehiculeMapper;
+import tn.esprit.autoloccce17.Repositories.VehiculeRepository;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
 public class VehiculeService implements IVehiculeService {
+    private VehiculeRepository vehiculeRepository;
     private VehiculeMapper vehiculeMapper;
 
     @Override
